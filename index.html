@@ -13,10 +13,10 @@
 <body id="top">
   <a class="skip-link" href="#main">К содержанию</a>
   <div class="page-progress" aria-hidden="true"></div>
-  <header class="topbar">
+  <header class="topbar" data-tone="dark">
     <div class="topbar-inner wrap">
       <a class="brand" href="#top" aria-label="МК Рус Индастрис, на главную">
-        <img src="assets/mk-logo-horizontal.png" width="806" height="193" alt="МК Рус Индастрис">
+        <img src="assets/mk-logo-nav.png" width="806" height="193" alt="МК Рус Индастрис">
       </a>
       <nav class="main-nav" aria-label="Основное меню">
         <a href="#services">Направления</a><a href="#projects">Проекты</a><a href="#process">Подход</a>
@@ -32,7 +32,7 @@
   </header>
 
   <main id="main">
-    <section class="hero" aria-labelledby="hero-title">
+    <section class="hero" aria-labelledby="hero-title" data-nav-tone="dark">
       <img class="hero-photo" src="assets/industrial-site.webp" width="1536" height="1024" fetchpriority="high" alt="">
       <div class="hero-inner wrap">
         <div class="hero-copy">
@@ -73,7 +73,7 @@
       </figure>
     </section>
 
-    <section class="project-band section-space" id="projects" aria-labelledby="projects-title">
+    <section class="project-band section-space" id="projects" aria-labelledby="projects-title" data-nav-tone="dark">
       <div class="wrap">
         <div class="section-heading" data-reveal>
           <h2 id="projects-title">Примеры проектов</h2>
@@ -117,17 +117,50 @@
       </div>
     </section>
 
+    <section class="metrics section-space" id="metrics" aria-labelledby="metrics-title" data-nav-tone="dark">
+      <div class="wrap">
+        <p class="eyebrow" data-reveal>Демонстрационные показатели</p>
+        <h2 id="metrics-title" data-reveal>Строительство в цифрах</h2>
+        <dl class="metrics-grid">
+          <div data-reveal>
+            <dt>Тонн металла смонтировано</dt>
+            <dd><span data-count="5000" aria-hidden="true">5 000</span><span class="visually-hidden">5 000</span></dd>
+          </div>
+          <div data-reveal>
+            <dt>Реализовано объектов</dt>
+            <dd><span data-count="32" aria-hidden="true">32</span><span class="visually-hidden">32</span></dd>
+          </div>
+          <div data-reveal>
+            <dt>Регионов работы</dt>
+            <dd><span data-count="12" aria-hidden="true">12</span><span class="visually-hidden">12</span></dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
     <section class="partners section-space" id="partners" aria-labelledby="partners-title">
       <div class="partner-inner wrap">
-        <div data-reveal><h2 id="partners-title">Логотипы компаний</h2><p>Демонстрационные логотипы для макета</p></div>
-        <ul class="partner-grid" aria-label="Примеры оформления логотипов">
-          <li data-reveal><img src="assets/google.png" width="44" height="44" alt=""><span>Google</span></li>
-          <li data-reveal><img src="assets/microsoft.png" width="44" height="44" alt=""><span>Microsoft</span></li>
+        <div data-reveal>
+          <p class="demo-label">Демонстрационный раздел</p>
+          <h2 id="partners-title">Мы сотрудничаем с</h2>
+          <p class="partner-source">Примеры логотипов компаний из <a href="https://total-rating.ru/459-krupneyshie-stroitelnye-kompanii-mira.html">отраслевого рейтинга</a></p>
+        </div>
+        <ul class="partner-grid" aria-label="Демонстрационные логотипы строительных компаний">
+          <li data-reveal><img src="assets/partner-acs.svg" alt="Grupo ACS" loading="lazy"></li>
+          <li data-reveal><img src="assets/partner-hochtief.png" alt="HOCHTIEF" loading="lazy"></li>
+          <li data-reveal><img src="assets/partner-bechtel.svg" alt="Bechtel" loading="lazy"></li>
+          <li data-reveal><img src="assets/partner-vinci.svg" alt="VINCI" loading="lazy"></li>
+          <li data-reveal><img src="assets/partner-fluor.svg" alt="Fluor" loading="lazy"></li>
+          <li data-reveal><img src="assets/partner-strabag.svg" alt="STRABAG" loading="lazy"></li>
+          <li data-reveal><img src="assets/partner-bouygues.svg" alt="Bouygues" loading="lazy"></li>
+          <li data-reveal><img src="assets/partner-skanska.svg" alt="Skanska" loading="lazy"></li>
+          <li data-reveal><img src="assets/partner-ferrovial.svg" alt="Ferrovial" loading="lazy"></li>
+          <li data-reveal><img src="assets/partner-eiffage.svg" alt="Eiffage" loading="lazy"></li>
         </ul>
       </div>
     </section>
 
-    <section class="contact-band section-space" id="contacts" aria-labelledby="contact-title">
+    <section class="contact-band section-space" id="contacts" aria-labelledby="contact-title" data-nav-tone="dark">
       <div class="contact-inner wrap">
         <div class="contact-copy" data-reveal>
           <p class="eyebrow">Контакты</p>
