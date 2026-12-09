@@ -40,7 +40,7 @@ main > section { min-block-size: 100svh; display: grid; grid-template-columns: m
 .brand { width: clamp(74px, 9vw, 96px); flex: none; }
 .brand-filter { position: absolute; pointer-events: none; }
 .brand img, .footer-brand img { width: 100%; height: auto; }
-.brand img { filter: url(#brand-remove-white) drop-shadow(0 0 1px #fffb); }
+.brand img { filter: url(#brand-remove-white); }
 .main-nav, .footer nav { display: flex; flex-wrap: wrap; gap: clamp(17px, 3.1vw, 47px); font-size: .94rem; font-weight: 650; }
 .main-nav a:hover, .footer nav a:hover { text-decoration: underline; text-underline-offset: 6px; }
 .mobile-nav { display: none; }
