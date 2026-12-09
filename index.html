@@ -7,10 +7,12 @@
   <meta name="theme-color" content="#f4f6f2">
   <title>МК Рус Индастрис | Металлоконструкции и быстровозводимые здания</title>
   <link rel="stylesheet" href="styles.css">
+  <script defer src="assembly.js"></script>
   <script defer src="main.js"></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">К содержанию</a>
+  <div class="page-progress" aria-hidden="true"></div>
   <header class="topbar">
     <div class="topbar-inner wrap">
       <a class="brand" href="#top" aria-label="МК Рус Индастрис, на главную">
@@ -34,10 +36,10 @@
       <img class="hero-photo" src="assets/industrial-site.webp" width="1536" height="1024" fetchpriority="high" alt="">
       <div class="hero-inner wrap">
         <div class="hero-copy">
-          <p class="eyebrow">Промышленное строительство</p>
-          <h1 id="hero-title">Строим на<br>стальном каркасе</h1>
-          <p class="hero-description">Металлоконструкции и быстровозводимые здания для производства, логистики и хранения</p>
-          <div class="hero-actions">
+          <p class="eyebrow" data-reveal>Промышленное строительство</p>
+          <h1 id="hero-title"><span data-reveal>Строим на</span> <span class="hero-accent" data-reveal>стальном каркасе</span></h1>
+          <p class="hero-description" data-reveal>Металлоконструкции и быстровозводимые здания для производства, логистики и хранения</p>
+          <div class="hero-actions" data-reveal>
             <a class="button button-bright" href="#projects">Посмотреть проекты</a>
             <a class="button button-outline" href="#services">Что мы строим</a>
           </div>
@@ -48,39 +50,52 @@
 
     <section class="services section-space wrap" id="services" aria-labelledby="services-title">
       <div class="services-copy">
-        <p class="eyebrow">Направления</p>
-        <h2 id="services-title">От каркаса<br>до готового здания</h2>
+        <p class="eyebrow" data-reveal>Направления</p>
+        <h2 id="services-title" data-reveal>От каркаса<br><em>до готового здания</em></h2>
         <div class="services-list">
-          <article><h3>Металлоконструкции</h3><p>Колонны, балки и фермы для складских, производственных и промышленных объектов</p></article>
-          <article><h3>Быстровозводимые здания</h3><p>Стальные каркасы, кровля и фасады для ангаров, складов и производственных корпусов</p></article>
+          <article data-reveal><h3>Металлоконструкции</h3><p>Колонны, балки и фермы для складских, производственных и промышленных объектов</p></article>
+          <article data-reveal><h3>Быстровозводимые здания</h3><p>Стальные каркасы, кровля и фасады для ангаров, складов и производственных корпусов</p></article>
         </div>
       </div>
-      <img class="service-photo" src="assets/assembly.webp" width="1536" height="1024" loading="lazy" alt="Визуализация здания на стальном каркасе с погрузочными воротами">
+      <figure class="assembly-stage" aria-labelledby="assembly-title">
+        <figcaption class="assembly-top">
+          <span id="assembly-title">Сборка здания</span>
+          <button class="assembly-replay" type="button" hidden>Воспроизвести</button>
+        </figcaption>
+        <div class="assembly-viewport" aria-hidden="true">
+          <canvas class="assembly-canvas"></canvas>
+          <img class="assembly-photo" src="assets/assembly.webp" width="1536" height="1024" alt="" hidden>
+        </div>
+        <ol class="assembly-phases" aria-label="Этапы сборки" hidden>
+          <li>Чертёж</li><li>Каркас</li><li>Обшивка</li><li>Готово</li>
+        </ol>
+        <noscript><p class="demo-note">Этапы сборки: чертёж, каркас, обшивка и готовое здание</p></noscript>
+      </figure>
     </section>
 
     <section class="project-band section-space" id="projects" aria-labelledby="projects-title">
       <div class="wrap">
-        <div class="section-heading">
+        <div class="section-heading" data-reveal>
           <h2 id="projects-title">Примеры проектов</h2>
           <p>Иллюстративные примеры объектов</p>
         </div>
         <div class="project-grid">
-          <article class="project">
-            <img src="assets/building.webp" width="1536" height="1024" loading="lazy" alt="Длинный фасад склада с погрузочными воротами">
+          <article class="project" data-reveal>
+            <div class="project-media"><img src="assets/building.webp" width="1536" height="1024" loading="lazy" alt="Длинный фасад склада с погрузочными воротами"></div>
             <div class="project-copy">
               <p class="project-type">Логистика</p><h3>Складской комплекс</h3>
               <details><summary>Об объекте</summary><p>Стальной каркас с рядом погрузочных ворот для работы нескольких зон приёмки и отгрузки</p></details>
             </div>
           </article>
-          <article class="project">
-            <img src="assets/workshop.webp" width="1536" height="1024" loading="lazy" alt="Производственный цех с жёлтым мостовым краном">
+          <article class="project" data-reveal>
+            <div class="project-media"><img src="assets/workshop.webp" width="1536" height="1024" loading="lazy" alt="Производственный цех с жёлтым мостовым краном"></div>
             <div class="project-copy">
               <p class="project-type">Производство</p><h3>Производственный цех</h3>
               <details><summary>Об объекте</summary><p>Цех на стальном каркасе с подкрановыми путями для перемещения грузов внутри пролёта</p></details>
             </div>
           </article>
-          <article class="project">
-            <img src="assets/steel.webp" width="1536" height="1024" loading="lazy" alt="Колонны и фермы стального каркаса ангара">
+          <article class="project" data-reveal>
+            <div class="project-media"><img src="assets/steel.webp" width="1536" height="1024" loading="lazy" alt="Колонны и фермы стального каркаса ангара"></div>
             <div class="project-copy">
               <p class="project-type">Металлоконструкции</p><h3>Каркас ангара</h3>
               <details><summary>Об объекте</summary><p>Колонны и фермы образуют свободный пролёт для размещения техники и оборудования</p></details>
@@ -90,29 +105,31 @@
       </div>
     </section>
 
-    <section class="process section-space wrap" id="process" aria-labelledby="process-title">
-      <p class="eyebrow">Подход</p>
-      <h2 id="process-title">Как идёт работа</h2>
-      <ol class="steps">
-        <li><h3>Собираем исходные данные</h3><p>Уточняем назначение и размеры здания, особенности площадки и сроки</p></li>
-        <li><h3>Определяем конструктив</h3><p>Выбираем схему каркаса, состав конструкций и объём работ</p></li>
-        <li><h3>Готовим к монтажу</h3><p>Изготавливаем элементы, комплектуем поставку и планируем сборку на площадке</p></li>
-      </ol>
+    <section class="process section-space" id="process" aria-labelledby="process-title">
+      <div class="wrap">
+        <p class="eyebrow" data-reveal>Подход</p>
+        <h2 id="process-title" data-reveal>Как идёт работа</h2>
+        <ol class="steps">
+          <li data-reveal><h3>Собираем исходные данные</h3><p>Уточняем назначение и размеры здания, особенности площадки и сроки</p></li>
+          <li data-reveal><h3>Определяем конструктив</h3><p>Выбираем схему каркаса, состав конструкций и объём работ</p></li>
+          <li data-reveal><h3>Готовим к монтажу</h3><p>Изготавливаем элементы, комплектуем поставку и планируем сборку на площадке</p></li>
+        </ol>
+      </div>
     </section>
 
-    <section class="partners" id="partners" aria-labelledby="partners-title">
+    <section class="partners section-space" id="partners" aria-labelledby="partners-title">
       <div class="partner-inner wrap">
-        <div><h2 id="partners-title">Логотипы компаний</h2><p>Демонстрационные логотипы для макета</p></div>
+        <div data-reveal><h2 id="partners-title">Логотипы компаний</h2><p>Демонстрационные логотипы для макета</p></div>
         <ul class="partner-grid" aria-label="Примеры оформления логотипов">
-          <li><img src="assets/google.png" width="44" height="44" alt=""><span>Google</span></li>
-          <li><img src="assets/microsoft.png" width="44" height="44" alt=""><span>Microsoft</span></li>
+          <li data-reveal><img src="assets/google.png" width="44" height="44" alt=""><span>Google</span></li>
+          <li data-reveal><img src="assets/microsoft.png" width="44" height="44" alt=""><span>Microsoft</span></li>
         </ul>
       </div>
     </section>
 
     <section class="contact-band section-space" id="contacts" aria-labelledby="contact-title">
       <div class="contact-inner wrap">
-        <div class="contact-copy">
+        <div class="contact-copy" data-reveal>
           <p class="eyebrow">Контакты</p>
           <h2 id="contact-title">Обсудим ваш проект</h2>
           <p>Расскажите, что планируете построить, где находится площадка и какие сроки для вас важны</p>
@@ -123,7 +140,7 @@
           </address>
           <p class="demo-note">Демонстрационные контакты</p>
         </div>
-        <form class="project-form" aria-labelledby="project-form-title" aria-describedby="project-form-note">
+        <form class="project-form" aria-labelledby="project-form-title" aria-describedby="project-form-note" data-reveal>
           <h3 id="project-form-title">Заявка на проект</h3>
           <div class="form-row">
             <label>Имя<input type="text" autocomplete="name" maxlength="120" required></label>
