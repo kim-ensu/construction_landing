@@ -14,9 +14,18 @@
   <a class="skip-link" href="#main">К содержанию</a>
   <div class="page-progress" aria-hidden="true"></div>
   <header class="topbar" data-tone="dark">
+    <svg class="brand-filter" width="0" height="0" aria-hidden="true" focusable="false">
+      <defs>
+        <filter id="brand-remove-white" color-interpolation-filters="sRGB">
+          <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -1.8 0 0 0 1.74"/>
+          <feComponentTransfer><feFuncA type="gamma" exponent="1.5"/></feComponentTransfer>
+          <feComposite in2="SourceAlpha" operator="in"/>
+        </filter>
+      </defs>
+    </svg>
     <div class="topbar-inner wrap">
       <a class="brand" href="#top" aria-label="МК Рус Индастрис, на главную">
-        <img src="assets/mk-logo-compact.png" width="280" height="193" alt="МК Рус Индастрис">
+        <img src="assets/mk-logo-compact.webp" width="795" height="660" alt="МК Рус Индастрис">
       </a>
       <nav class="main-nav" aria-label="Основное меню">
         <a href="#services">Направления</a><a href="#projects">Проекты</a><a href="#process">Подход</a>
@@ -191,7 +200,7 @@
   <footer class="footer">
     <div class="footer-inner wrap">
       <a class="footer-brand" href="#top" aria-label="МК Рус Индастрис, в начало страницы">
-        <img src="assets/mk-logo-horizontal.png" width="806" height="193" alt="МК Рус Индастрис">
+        <img src="assets/mk-logo-horizontal.webp" width="793" height="226" alt="МК Рус Индастрис">
       </a>
       <nav aria-label="Навигация в подвале"><a href="#services">Направления</a><a href="#projects">Проекты</a><a href="#partners">Логотипы</a><a href="#contacts">Контакты</a></nav>
     </div>
