@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="styles.css">
   <script defer src="assembly.js"></script>
   <script defer src="main.js"></script>
+  <script defer src="projects.js"></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">К содержанию</a>
@@ -92,34 +93,38 @@
       </figure>
     </section>
 
-    <section class="project-band section-space" id="projects" aria-labelledby="projects-title" data-nav-tone="dark">
-      <div class="wrap">
-        <div class="section-heading" data-reveal>
+    <section class="project-band" id="projects" aria-labelledby="projects-title" data-nav-tone="dark">
+      <div class="project-scene">
+        <div class="section-heading wrap" data-reveal>
           <h2 id="projects-title">Примеры проектов</h2>
           <p>Иллюстративные примеры объектов</p>
         </div>
-        <div class="project-grid">
-          <article class="project" data-reveal>
-            <div class="project-media"><img src="assets/building.webp" width="1536" height="1024" loading="lazy" alt="Длинный фасад склада с погрузочными воротами"></div>
-            <div class="project-copy">
-              <p class="project-type">Логистика</p><h3>Складской комплекс</h3>
-              <details><summary>Об объекте</summary><p>Стальной каркас с рядом погрузочных ворот для работы нескольких зон приёмки и отгрузки</p></details>
-            </div>
-          </article>
-          <article class="project" data-reveal>
-            <div class="project-media"><img src="assets/workshop.webp" width="1536" height="1024" loading="lazy" alt="Производственный цех с жёлтым мостовым краном"></div>
-            <div class="project-copy">
-              <p class="project-type">Производство</p><h3>Производственный цех</h3>
-              <details><summary>Об объекте</summary><p>Цех на стальном каркасе с подкрановыми путями для перемещения грузов внутри пролёта</p></details>
-            </div>
-          </article>
-          <article class="project" data-reveal>
-            <div class="project-media"><img src="assets/steel.webp" width="1536" height="1024" loading="lazy" alt="Колонны и фермы стального каркаса ангара"></div>
-            <div class="project-copy">
-              <p class="project-type">Металлоконструкции</p><h3>Каркас ангара</h3>
-              <details><summary>Об объекте</summary><p>Колонны и фермы образуют свободный пролёт для размещения техники и оборудования</p></details>
-            </div>
-          </article>
+        <div class="project-viewport" aria-label="Галерея проектов">
+          <div class="project-track">
+            <article class="project">
+              <img src="assets/building.webp" width="1536" height="1024" loading="lazy" alt="Длинный фасад склада с погрузочными воротами">
+              <div class="project-copy"><p class="project-type">Логистика</p><h3 id="warehouse-title">Складской комплекс</h3><p class="project-card-meta">4 800 м² <span>Стальной каркас, кровля и фасады</span></p></div>
+              <span class="project-open-mark" aria-hidden="true">↗</span>
+              <button class="project-open" type="button" data-project="warehouse" aria-labelledby="warehouse-title" aria-haspopup="dialog" aria-controls="project-dialog"><span class="visually-hidden">Открыть проект</span></button>
+            </article>
+            <article class="project">
+              <img src="assets/workshop.webp" width="1536" height="1024" loading="lazy" alt="Производственный цех с жёлтым мостовым краном">
+              <div class="project-copy"><p class="project-type">Производство</p><h3 id="workshop-title">Производственный цех</h3><p class="project-card-meta">3 200 м² <span>Каркас с подкрановыми путями</span></p></div>
+              <span class="project-open-mark" aria-hidden="true">↗</span>
+              <button class="project-open" type="button" data-project="workshop" aria-labelledby="workshop-title" aria-haspopup="dialog" aria-controls="project-dialog"><span class="visually-hidden">Открыть проект</span></button>
+            </article>
+            <article class="project">
+              <img src="assets/steel.webp" width="1536" height="1024" loading="lazy" alt="Колонны и фермы стального каркаса ангара">
+              <div class="project-copy"><p class="project-type">Металлоконструкции</p><h3 id="hangar-title">Каркас ангара</h3><p class="project-card-meta">1 800 м² <span>Свободный пролёт для техники</span></p></div>
+              <span class="project-open-mark" aria-hidden="true">↗</span>
+              <button class="project-open" type="button" data-project="hangar" aria-labelledby="hangar-title" aria-haspopup="dialog" aria-controls="project-dialog"><span class="visually-hidden">Открыть проект</span></button>
+            </article>
+          </div>
+        </div>
+        <div class="project-rail-footer wrap">
+          <p class="project-rail-hint">Листайте проекты и выбирайте объект</p>
+          <div class="project-rail-controls" hidden><button type="button" data-project-prev aria-label="Предыдущий проект">←</button><span class="project-position">1 / 3</span><button type="button" data-project-next aria-label="Следующий проект">→</button></div>
+          <div class="project-rail-progress" aria-hidden="true"><span></span></div>
         </div>
       </div>
     </section>
@@ -206,6 +211,22 @@
       </div>
     </section>
   </main>
+
+  <dialog class="project-dialog" id="project-dialog" aria-labelledby="project-dialog-title" aria-describedby="project-dialog-note">
+    <div class="project-dialog-inner">
+      <div class="project-dialog-heading"><p class="eyebrow" id="project-dialog-type"></p><button class="project-dialog-close" type="button" aria-label="Закрыть проект" autofocus>×</button></div>
+      <h2 id="project-dialog-title"></h2>
+      <p class="demo-note" id="project-dialog-note">Демонстрационный проект · фотографии и параметры приведены для примера</p>
+      <div class="project-dialog-layout">
+        <div class="project-gallery">
+          <figure><img class="project-gallery-photo" width="1536" height="1024" alt=""><figcaption class="project-gallery-caption"></figcaption></figure>
+          <div class="project-gallery-toolbar"><button type="button" data-photo-prev aria-label="Предыдущее фото">←</button><span class="project-photo-position" role="status" aria-live="polite"></span><button type="button" data-photo-next aria-label="Следующее фото">→</button></div>
+          <div class="project-thumbnails" aria-label="Выбрать фото"></div>
+        </div>
+        <div class="project-dialog-description"><p id="project-dialog-description"></p><dl class="project-specs"></dl><a class="button button-dark project-discuss" href="#contacts">Обсудить похожий проект ↗</a></div>
+      </div>
+    </div>
+  </dialog>
 
   <footer class="footer">
     <div class="footer-inner wrap">
