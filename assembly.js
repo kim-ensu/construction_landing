@@ -1,5 +1,6 @@
 (() => {
   const stage = document.querySelector('.assembly-stage');
+  const section = stage.closest('section');
   const viewport = stage.querySelector('.assembly-viewport');
   const phases = stage.querySelector('.assembly-phases');
   const phaseItems = [...phases.children];
@@ -238,7 +239,7 @@
 
   function scrollProgress() {
     const bounds = viewport.getBoundingClientRect();
-    const height = window.innerHeight;
+    const height = parseFloat(getComputedStyle(section).minBlockSize) || window.innerHeight;
     const center = bounds.top + bounds.height / 2;
     return clamp((height * .83 - center) / (height * .51));
   }

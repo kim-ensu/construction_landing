@@ -191,6 +191,10 @@ h2 em { font-family: Georgia, serif; color: var(--green); font-weight: 400; }
 }
 
 @media (max-width: 960px) {
+  /* Keep section boundaries fixed while the mobile address bar opens or closes. */
+  main > section { min-block-size: 100vh; min-block-size: 100lvh; }
+  .project-scene { min-height: 100vh; min-height: 100lvh; }
+  .project { height: clamp(260px, 53vh, 620px); height: clamp(260px, 53lvh, 620px); }
   .main-nav, .header-action { display: none; }
   .mobile-nav { display: block; }
   .mobile-nav summary { list-style: none; padding: 8px 12px; border: 1px solid color-mix(in srgb, currentColor 40%, transparent); color: inherit; font-weight: 650; }
