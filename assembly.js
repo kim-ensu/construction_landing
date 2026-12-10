@@ -28,6 +28,7 @@
   let previousProgress = -1;
   let previousWidth = 0;
   let previousHeight = 0;
+  let inspectionMode = null;
 
   function clamp(value) {
     return Math.max(0, Math.min(1, value));
@@ -114,8 +115,8 @@
   }
 
   function beam(points, thickness) {
-    line(points, '#355361', thickness + 4);
-    line(points, '#7896a3', thickness);
+    line(points, inspectionMode === 'frame' ? '#154c35' : '#355361', thickness + 4);
+    line(points, inspectionMode === 'frame' ? '#50a879' : '#7896a3', thickness);
     context.save();
     context.translate(-2.2, -2.6);
     line(points, '#dbebed', Math.max(2, thickness * .22));
@@ -187,7 +188,7 @@
 
     context.save();
     context.translate(0, -lift * (1 - arrival));
-    context.globalAlpha = Math.min(1, arrival * 1.35);
+    context.globalAlpha *= Math.min(1, arrival * 1.35);
     path(points, true);
     if (photo.naturalWidth) {
       context.clip();
@@ -207,10 +208,10 @@
     }
   }
 
-  function drawCladding(progress) {
+  function drawCladding(progress, part = 'all') {
     const { near, far } = positions;
     const sidingBays = 8;
-    for (let index = sidingBays - 1; index >= 0; index -= 1) {
+    for (let index = sidingBays - 1; part !== 'roof' && index >= 0; index -= 1) {
       const from = index / sidingBays;
       const to = (index + 1.015) / sidingBays;
       const siding = [
@@ -220,10 +221,10 @@
       const first = .51 + (sidingBays - 1 - index) * .025;
       photoPanel(siding, progress, first, first + .14, 170);
     }
-    photoPanel([near.left, near.peak, near.right, near.rightBase, near.leftBase], progress, .61, .8, 145);
+    if (part !== 'roof') photoPanel([near.left, near.peak, near.right, near.rightBase, near.leftBase], progress, .61, .8, 145);
 
     const roofBays = 7;
-    for (let index = roofBays - 1; index >= 0; index -= 1) {
+    for (let index = roofBays - 1; part !== 'facade' && index >= 0; index -= 1) {
       const from = index / roofBays;
       const to = (index + 1.018) / roofBays;
       const roof = [
@@ -258,7 +259,7 @@
     if (!width || !height) return;
 
     const playing = replayStart !== null;
-    const target = motion.matches || replayFinished ? 1
+    const target = inspectionMode || motion.matches || replayFinished ? 1
       : playing ? clamp((time - replayStart) / 4000) : scrollProgress();
     if (playing && target === 1) {
       replayStart = null;
@@ -291,6 +292,20 @@
     context.scale(scale, scale);
     context.translate(-768, -585);
 
+    if (inspectionMode) {
+      updatePhases(1, 0);
+      drawStructure(1, 1);
+      context.save();
+      context.globalAlpha = inspectionMode === 'roof' ? 1 : .13;
+      drawCladding(1, 'roof');
+      context.restore();
+      context.save();
+      context.globalAlpha = inspectionMode === 'facade' ? 1 : .10;
+      drawCladding(1, 'facade');
+      context.restore();
+      return;
+    }
+
     const schematic = 1 - ease(range(progress, .11, .43));
     const finished = ease(range(progress, .88, 1));
     updatePhases(progress, schematic);
@@ -314,10 +329,19 @@
   }
 
   replay.addEventListener('click', () => {
+    inspectionMode = null;
+    stage.dispatchEvent(new Event('assembly-replay'));
     replayStart = performance.now();
     replayFinished = false;
     previousProgress = -1;
     replay.textContent = 'Начать сначала';
+    requestRender();
+  });
+  stage.addEventListener('assembly-inspect', event => {
+    inspectionMode = event.detail;
+    replayStart = null;
+    replayFinished = false;
+    previousProgress = -1;
     requestRender();
   });
   window.addEventListener('scroll', () => {

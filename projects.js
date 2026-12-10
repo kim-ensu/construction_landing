@@ -159,6 +159,7 @@
         thumbnails.append(thumbnail);
       }
       showPhoto(0);
+      dialog.dispatchEvent(new CustomEvent('project-selected', { detail: { id: button.dataset.project } }));
       dialog.returnValue = '';
       root.classList.add('project-dialog-open');
       dialog.showModal();
