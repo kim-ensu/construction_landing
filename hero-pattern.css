@@ -20,7 +20,7 @@
 .blueprint-geometry .blueprint-axis { stroke-dasharray: 10 5 2 5; opacity: .6; }
 .blueprint-geometry .blueprint-fine { stroke-width: .6; opacity: .65; }
 .hero-line-pattern text { fill: #d7dcd8; stroke: none; font: 10px "Segoe UI", sans-serif; text-anchor: middle; }
-.blueprint-notes text { font-size: 11px; letter-spacing: 2px; }
+.blueprint-dimensions text { font-size: 11px; letter-spacing: 1px; }
 .hero-line-pattern[data-running="false"] { animation-play-state: paused; }
 @keyframes blueprint-reveal {
   0% { mask-position: -190% 0; }
